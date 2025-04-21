@@ -2428,7 +2428,8 @@ class Boxes:
                         bedBolts=None, bedBoltSettings=None,
                         callback=None,
                         move=None,
-                        label=""):
+                        label="",
+                        labelDimensions=False):
         """
         Rectangular wall for all kind of box like objects
 
@@ -2465,6 +2466,7 @@ class Boxes:
         :param callback:  (Default value = None)
         :param move:  (Default value = None)
         :param label: rendered to identify parts, it is not meant to be cut or etched (Default value = "")
+        :param labelDimensions:  (Default value = False) renders label showing physical dimensions
         """
         if len(edges) != 4:
             raise ValueError("four edges required")
@@ -2500,6 +2502,10 @@ class Boxes:
             self.moveTo(holesMargin,
                         holesMargin + edges[0].startwidth())
             self.hexHolesRectangle(x - 2 * holesMargin, y - 2 * holesMargin, settings=holesSettings)
+
+        if labelDimensions:
+            label = label or ""
+            label += f"\n({overallwidth:.2f}mm x {overallheight:.2f}mm)"
 
         self.move(overallwidth, overallheight, move, label=label)
 

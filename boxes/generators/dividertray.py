@@ -179,7 +179,7 @@ You will likely need to cut each of the dividers you want multiple times.
                     side_edge(self.left_wall),
                 ],
                 callback=[partial(self.generate_finger_holes, self.h)],
-                move="up", label = "Front" if _ else "Back",
+                move="up", label = "Front" if _ else "Back", labelDimensions=True
             )
 
         # Side walls (outer & inner) with slots to support dividers
@@ -191,7 +191,7 @@ You will likely need to cut each of the dividers you want multiple times.
                 be = "f" if self.bottom else "e"
             se = DividerSlotsEdge(self, slot_descriptions.descriptions)
             self.rectangularWall(
-                side_wall_length, self.h, [be, "f", se, "f"], move="up", label="Sidepiece " + str(_ + 1)
+                side_wall_length, self.h, [be, "f", se, "f"], move="up", label="Sidepiece " + str(_ + 1), labelDimensions=True
             )
 
         self.lid(facing_wall_length, side_wall_length)
@@ -199,7 +199,7 @@ You will likely need to cut each of the dividers you want multiple times.
         # Switch to right side of the file
         self.ctx.restore()
         self.rectangularWall(
-            max(facing_wall_length, side_wall_length), self.h, "ffff", move="right only", label="invisible"
+            max(facing_wall_length, side_wall_length), self.h, "ffff", move="right only", label="invisible", labelDimensions=True
         )
 
         # Bottom piece.
@@ -214,7 +214,7 @@ You will likely need to cut each of the dividers you want multiple times.
                     "f" if self.left_wall else "e",
                 ],
                 callback=[partial(self.generate_finger_holes, side_wall_length)],
-                move="up", label="Bottom",
+                move="up", label="Bottom", labelDimensions=True
             )
 
         # Dividers
@@ -348,7 +348,7 @@ You will likely need to cut each of the dividers you want multiple times.
             )
 
         # Move for next piece
-        self.move(total_width, height, move, label="Divider")
+        self.move(total_width, height, move, label=f"Divider\n({total_width:.2f}mm x {height:.2f}mm)")
 
 
 class SlottedEdgeDescriptions:
