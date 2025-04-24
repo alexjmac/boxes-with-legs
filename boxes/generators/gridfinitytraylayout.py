@@ -1,5 +1,3 @@
-import argparse
-
 import boxes
 from boxes import Boxes, lids, restore, boolarg
 from boxes.Color import Color
@@ -48,7 +46,7 @@ this compartment.
             self.argparser.add_argument("--layout", type=str, help="You can hand edit this before generating", default="\n");
         else:
             self.argparser.add_argument(
-                "--input", action="store", type=argparse.FileType('r'),
+                "--input", action="store", type=str,
                 default="traylayout.txt",
                 help="layout file")
             self.layout = None
@@ -103,8 +101,8 @@ this compartment.
         m = self.opening_margin
         self.ctx.stroke()
         with self.saved_context():
-            for xx in [0, self.nx-1]:
-                for yy in [0, self.ny-1]:
+            for xx in { 0, self.nx-1}:
+                for yy in { 0, self.ny-1 }:
                     self.set_source_color(Color.ETCHING)
                     self.rectangularEtching(x+p/2+xx*p, y+p/2+yy*p, o-m, o-m)
             self.ctx.stroke()
